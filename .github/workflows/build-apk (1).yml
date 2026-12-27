@@ -1,0 +1,32 @@
+name: Blut und Asche APK bauen
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Buildozer installieren
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
+          pip install buildozer==1.5.0 cython==0.29.36
+      - name: APK bauen
+        run: |
+          set +e
+          yes | buildozer android debug > build.log 2>&1
+          code=$?
+          echo "===== FEHLERZEILEN ====="
+          grep -iE "error|failed|exception|no such|not found" build.log | grep -v "^# " | tail -n 80
+          echo "===== LETZTE ZEILEN ====="
+          grep -v "^# " build.log | tail -n 40
+          exit $code
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BlutUndAsche-APK
+          path: bin/*.apk
