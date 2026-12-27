@@ -1,0 +1,16 @@
+[app]
+title = Blut und Asche
+package.name = blutundasche
+package.domain = de.leniland
+source.dir = .
+source.include_exts = py,png,jpg,json,zip,wav,mp3
+version = 0.1
+requirements = python3,kivy,pillow
+orientation = landscape
+fullscreen = 1
+android.permissions = VIBRATE
+android.api = 34
+android.minapi = 24
+android.ndk = 25b
+[buildozer]
+log_level = 2
