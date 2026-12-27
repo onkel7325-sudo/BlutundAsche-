@@ -12,13 +12,15 @@ jobs:
       - run: |
           sudo apt-get update
           sudo apt-get install -y git zip unzip autoconf libtool pkg-config zlib1g-dev libncurses5-dev cmake libffi-dev libssl-dev
-          pip install buildozer==1.5.0 cython==0.29.36
+          pip install buildozer==1.6.0 cython==0.29.36
       - run: |
           set +e
           yes | buildozer android debug > build.log 2>&1
           code=$?
-                            grep -i -n -E "error|traceback|exception" build.log | tail -n 50
-          grep -v "GITHUB_\|RUNNER_\|JAVA_HOME" build.log | tail -n 40
+          grep -i -B3 -A3 -E "error:|traceback|exception" build.log | grep -v "GITHUB_\|RUNNER_" | tail -n 60
           exit $code
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: Fehler-Protokoll, path: build.log}
       - uses: actions/upload-artifact@v4
         with: {name: BlutUndAsche-APK, path: 'bin/*.apk'}
