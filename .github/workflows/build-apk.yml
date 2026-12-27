@@ -12,7 +12,7 @@ jobs:
       - run: |
           sudo apt-get update
           sudo apt-get install -y git zip unzip autoconf libtool pkg-config zlib1g-dev libncurses5-dev cmake libffi-dev libssl-dev
-          pip install buildozer==1.6.0 cython==0.29.36
+                  pip install buildozer==1.5.0 cython==0.29.36
       - run: |
           set +e
           yes | buildozer android debug > build.log 2>&1
