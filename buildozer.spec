@@ -11,6 +11,7 @@ fullscreen = 1
 android.permissions = VIBRATE
 android.api = 34
 android.minapi = 24
-android.ndk = 25b
+android.ndk = 28c
+android.archs = arm64-v8a
 [buildozer]
-log_level = 2
+log_level = 1
