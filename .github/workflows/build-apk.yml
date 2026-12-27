@@ -17,7 +17,7 @@ jobs:
           set +e
           yes | buildozer android debug > build.log 2>&1
           code=$?
-          tail -n 120 build.log
+                  grep -v "^#     " build.log | tail -n 80
           exit $code
       - uses: actions/upload-artifact@v4
         with: {name: BlutUndAsche-APK, path: 'bin/*.apk'}
