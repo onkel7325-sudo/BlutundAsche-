@@ -24,3 +24,4 @@ jobs:
         with: {name: Fehler-Protokoll, path: build.log}
       - uses: actions/upload-artifact@v4
         with: {name: BlutUndAsche-APK, path: 'bin/*.apk'}
+ 
